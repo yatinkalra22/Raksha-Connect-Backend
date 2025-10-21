@@ -1,0 +1,115 @@
+openapi: 3.0.3
+info:
+  title: Raksha Connect API
+  version: 0.1.0
+  description: Backend REST API for Raksha Connect
+servers:
+  - url: http://localhost:4000
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: OK
+  /api/v1/auth/login:
+    post:
+      summary: Login (scaffold)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: JWT token
+  /api/v1/shelters:
+    get:
+      summary: List shelters
+      parameters:
+        - in: query
+          name: lat
+          schema: { type: number }
+        - in: query
+          name: lng
+          schema: { type: number }
+        - in: query
+          name: radiusKm
+          schema: { type: number }
+        - in: query
+          name: petFriendly
+          schema: { type: boolean }
+        - in: query
+          name: medical
+          schema: { type: boolean }
+      responses:
+        '200': { description: OK }
+  /api/v1/alerts:
+    get:
+      summary: List alerts
+      parameters:
+        - in: query
+          name: region
+          schema: { type: string }
+        - in: query
+          name: type
+          schema: { type: string }
+      responses:
+        '200': { description: OK }
+  /api/v1/evacuation-routes:
+    get:
+      summary: List evacuation routes
+      parameters:
+        - in: query
+          name: lat
+          schema: { type: number }
+        - in: query
+          name: lng
+          schema: { type: number }
+        - in: query
+          name: incidentId
+          schema: { type: string }
+      responses:
+        '200': { description: OK }
+  /api/v1/community-report:
+    post:
+      summary: Submit a community report
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [type, description, lat, lng]
+              properties:
+                type: { type: string }
+                description: { type: string }
+                lat: { type: number }
+                lng: { type: number }
+                contact: { type: string }
+      responses:
+        '201': { description: Created }
+  /api/v1/search/keyword:
+    get:
+      summary: Keyword search (mock)
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string }
+      responses:
+        '200': { description: OK }
+  /api/v1/search/semantic:
+    get:
+      summary: Semantic search (mock)
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string }
+      responses:
+        '200': { description: OK }

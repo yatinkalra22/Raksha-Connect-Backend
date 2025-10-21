@@ -1,0 +1,25 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Env
+.env
+*.local
+gcp-service-account.json
+
+# OS
+.DS_Store
+
+# Coverage
+coverage/
+
+# Logs
+logs/
+*.log
+
+# Jest cache
+.jest-cache/
+.jest/
